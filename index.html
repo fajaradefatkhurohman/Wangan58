@@ -676,6 +676,26 @@ async function loadOwnerAdminContent() {
   });
 }
 
+  // PROSES LOGOUT PEMILIK
+document.getElementById("ownerLogoutButton").addEventListener("click", async function () {
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Logout gagal: " + error.message);
+    return;
+  }
+
+  document.getElementById("ownerAdminPanel").hidden = true;
+  document.getElementById("ownerLoginButton").hidden = false;
+  document.getElementById("ownerLoginPanel").hidden = true;
+
+  document.getElementById("ownerEmail").value = "";
+  document.getElementById("ownerPassword").value = "";
+  document.getElementById("ownerLoginMessage").textContent = "";
+
+});
+
     // ==============================
     // WHATSAPP
     // ==============================
