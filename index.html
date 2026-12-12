@@ -609,6 +609,10 @@ document.getElementById("ownerSignInButton").addEventListener("click", async fun
   }
 
   message.textContent = "Login pemilik berhasil.";
+
+document.getElementById("ownerLoginPanel").hidden = true;
+document.getElementById("ownerAdminPanel").hidden = false;
+document.getElementById("ownerLoginButton").hidden = true;
 });
 
     // ==============================
