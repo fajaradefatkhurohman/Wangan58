@@ -569,6 +569,11 @@ overflow-y: auto;
         productsData =
           await response.json();
 
+        // Sembunyikan produk Seblak dari katalog
+productsData = productsData.filter(product =>
+  !product.name.toLowerCase().includes("seblak")
+);
+
 
         if (productsData.length === 0) {
 
