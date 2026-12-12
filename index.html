@@ -555,6 +555,46 @@ overflow-y: auto;
   SUPABASE_KEY
 );
 
+  // UID KHUSUS PEMILIK WANGAN58
+const OWNER_UID = "cef0cb98-41e9-4c52-afa0-e8618c7a7223";
+
+// BUKA FORM LOGIN
+document.getElementById("ownerLoginButton").addEventListener("click", function () {
+  document.getElementById("ownerLoginPanel").hidden = false;
+});
+
+// TUTUP FORM LOGIN
+document.getElementById("ownerCloseButton").addEventListener("click", function () {
+  document.getElementById("ownerLoginPanel").hidden = true;
+});
+
+// PROSES LOGIN PEMILIK
+document.getElementById("ownerSignInButton").addEventListener("click", async function () {
+  const email = document.getElementById("ownerEmail").value.trim();
+  const password = document.getElementById("ownerPassword").value;
+  const message = document.getElementById("ownerLoginMessage");
+
+  message.textContent = "Memeriksa akun...";
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Login gagal: " + error.message;
+    return;
+  }
+
+  if (data.user.id !== OWNER_UID) {
+    await supabaseClient.auth.signOut();
+    message.textContent = "Akun ini bukan akun pemilik Wangan58.";
+    return;
+  }
+
+  message.textContent = "Login pemilik berhasil.";
+});
+
     // ==============================
     // WHATSAPP
     // ==============================
