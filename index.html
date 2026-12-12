@@ -570,9 +570,12 @@ overflow-y: auto;
           await response.json();
 
         // Sembunyikan produk Seblak dari katalog
-productsData = productsData.filter(product =>
-  !product.name.toLowerCase().includes("seblak")
-);
+productsData = productsData.filter(product => {
+  const name = product.name.toLowerCase();
+
+  return !name.includes("seblak") &&
+         !name.includes("topping");
+});
 
 
         if (productsData.length === 0) {
