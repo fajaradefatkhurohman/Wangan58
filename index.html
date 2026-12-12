@@ -613,7 +613,68 @@ document.getElementById("ownerSignInButton").addEventListener("click", async fun
 document.getElementById("ownerLoginPanel").hidden = true;
 document.getElementById("ownerAdminPanel").hidden = false;
 document.getElementById("ownerLoginButton").hidden = true;
+
+loadOwnerAdminContent();
 });
+
+  // MEMUAT DATA PRODUK UNTUK PEMILIK
+async function loadOwnerAdminContent() {
+  const content = document.getElementById("ownerAdminContent");
+
+  content.textContent = "Mengambil data produk...";
+
+  const { data: products, error: productError } =
+    await supabaseClient
+      .from("Products")
+      .select("id, name, price");
+
+  if (productError) {
+    content.textContent = "Gagal mengambil produk: " + productError.message;
+    return;
+  }
+
+  const { data: costs, error: costError } =
+    await supabaseClient
+      .from("ProductCost")
+      .select("product_id, cost_price");
+
+  if (costError) {
+    content.textContent = "Gagal mengambil harga modal: " + costError.message;
+    return;
+  }
+
+  if (!products || products.length === 0) {
+    content.textContent = "Belum ada produk.";
+    return;
+  }
+
+  content.innerHTML = "";
+
+  products.forEach(function(product) {
+    const cost = costs.find(function(item) {
+      return item.product_id === product.id;
+    });
+
+    const item = document.createElement("div");
+    item.style.padding = "12px 0";
+    item.style.borderBottom = "1px solid #ddd";
+
+    const name = document.createElement("h4");
+    name.textContent = product.name;
+
+    const sellingPrice = document.createElement("p");
+    sellingPrice.textContent =
+      "Harga jual: Rp" + Number(product.price).toLocaleString("id-ID");
+
+    const costPrice = document.createElement("p");
+    costPrice.textContent = cost
+      ? "Harga modal: Rp" + Number(cost.cost_price).toLocaleString("id-ID")
+      : "Harga modal: Belum diisi";
+
+    item.append(name, sellingPrice, costPrice);
+    content.appendChild(item);
+  });
+}
 
     // ==============================
     // WHATSAPP
